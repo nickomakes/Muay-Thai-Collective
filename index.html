@@ -470,9 +470,9 @@
               <span class="font-display text-5xl text-accent leading-none">$100</span>
               <span class="text-xs text-ink/75 font-extrabold uppercase">CAD / 5 Visits</span>
             </div>
-            <!-- Swap href with your Square Payment Link once ready -->
+            <!-- 5-Card Pass Promo Square Payment Link -->
             <a
-              href="https://www.instagram.com/the_muaythai_collective/"
+              href="https://square.link/u/lOd0bYkf"
               target="_blank"
               rel="noopener noreferrer"
               class="brutal-btn w-full md:w-auto py-3.5 px-7 bg-accent text-accent-fg border-2 border-ink text-xs font-extrabold uppercase text-center brutal-shadow-sm whitespace-nowrap"
@@ -954,12 +954,11 @@
 
   <!-- Minimal Vanilla JS for Modals & Waiver Email Relay -->
   <script>
-    // Auto-switch top banner between First Session Free and 5-Card Pass Promo (Jan 1 - Feb 28, 2027, America/Vancouver)
+    // Show 5-Card Pass Promo immediately and auto-switch back to First Session Free after Feb 28, 2027 (America/Vancouver)
     (function toggle5PassPromo() {
       const now = new Date();
-      const promoStart = new Date('2027-01-01T00:00:00-08:00');
       const promoEnd = new Date('2027-02-28T23:59:59-08:00');
-      const isActive = now >= promoStart && now <= promoEnd;
+      const isActive = now <= promoEnd;
 
       const freeBanner = document.getElementById('banner-first-free');
       const promoBanner = document.getElementById('promo-5pass-banner');
