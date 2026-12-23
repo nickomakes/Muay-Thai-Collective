@@ -193,13 +193,18 @@
   <div class="fixed inset-0 xerox-halftone pointer-events-none -z-10"></div>
   <div class="fixed inset-0 zine-noise pointer-events-none z-50"></div>
 
-  <!-- Top Promotional Announcement Banner -->
-  <div class="bg-accent text-accent-fg text-xs sm:text-sm py-2.5 px-4 text-center font-mono font-bold border-b-2 border-ink uppercase tracking-wider">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2">
-      <span class="px-2 py-0.5 bg-paper text-ink text-[11px] font-mono font-extrabold uppercase">[LIMITED PROMO]</span>
-      <span><strong>One Year Up Front: $1,500</strong> (2 Months Free) — Ends <strong>November 30</strong>.</span>
-      <a href="#pricing" class="underline hover:opacity-80 font-extrabold ml-1">See Passes &rarr;</a>
-    </div>
+  <!-- Top Default Banner: First Session Free (Shown before Jan 1 & after Feb 28, 2027) -->
+  <div id="banner-first-free" class="bg-accent text-accent-fg border-b-2 border-ink py-2.5 px-3 text-center font-mono text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
+    <span class="bg-ink text-paper px-2 py-0.5 mr-2">[NEWCOMERS]</span>
+    First Session Is Free &bull; DM @the_muaythai_collective on IG.
+    <button type="button" onclick="openWaiverModal()" class="underline ml-2 hover:opacity-80 uppercase font-extrabold">Sign Waiver &rarr;</button>
+  </div>
+
+  <!-- Top Limited Promo Banner (Auto-shown Jan 1 - Feb 28, 2027) -->
+  <div id="promo-5pass-banner" class="hidden bg-accent text-accent-fg border-b-2 border-ink py-2.5 px-3 text-center font-mono text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
+    <span class="bg-ink text-paper px-2 py-0.5 mr-2">[LIMITED PROMO]</span>
+    5-Card Pass: $100 (Limit 1 Per Student) &bull; Ends Feb 28, 2027.
+    <a href="#pricing" class="underline ml-2 hover:opacity-80">See Passes &rarr;</a>
   </div>
 
   <!-- Navigation (Responsive Mobile & Desktop Layout) -->
@@ -222,7 +227,7 @@
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
           </svg>
           <span>Follow</span>
-          <span class="hidden sm:inline">Request</span>
+          <span class="hidden sm:inline">IG</span>
         </a>
       </nav>
     </div>
@@ -245,7 +250,7 @@
         <!-- Primary CTAs -->
         <div class="pt-2 space-y-4 max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 bg-card border-2 border-ink font-mono text-xs font-extrabold uppercase tracking-wider text-accent">
-            <span>★ FIRST SESSION FREE FOR APPROVED NEWCOMERS (DM ON IG)</span>
+            <span>★ FIRST SESSION FREE (DM ON IG)</span>
           </div>
 
           <div class="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-5">
@@ -258,7 +263,7 @@
               <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
               </svg>
-              <span>Request to Follow @the_muaythai_collective</span>
+              <span>Follow @the_muaythai_collective</span>
             </a>
 
             <button 
@@ -298,11 +303,11 @@
                 </div>
               </div>
 
-              <!-- 6:00 - 7:15 PM Pads -->
+              <!-- 6:00 - 7:15 PM Class -->
               <div class="schedule-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2" data-category="class">
                 <div>
                   <div class="font-extrabold text-ink text-base uppercase">
-                    <span>Pads</span>
+                    <span>Class</span>
                   </div>
                   <div class="text-xs text-ink/75 mt-0.5">Led by our coaches alongside member-taught sessions &bull; Thai pads &amp; partner drills</div>
                 </div>
@@ -311,26 +316,11 @@
                 </div>
               </div>
 
-              <!-- 7:15 - 8:00 PM Sparring (Mon & Thu) -->
-              <div class="schedule-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2" data-category="sparring">
-                <div>
-                  <div class="font-extrabold text-ink text-base uppercase flex flex-wrap items-center gap-2">
-                    <span>Sparring</span>
-                    <span class="text-[11px] font-extrabold bg-accent text-accent-fg px-2 py-0.5">Monday &amp; Thursday</span>
-                  </div>
-                  <div class="text-xs text-ink/75 mt-0.5">Technical, controlled rounds &bull; 16oz gloves &amp; shin guards mandatory</div>
-                </div>
-                <div class="text-sm font-extrabold text-ink whitespace-nowrap">
-                  7:15 – 8:00 PM
-                </div>
-              </div>
-
-              <!-- 7:15 - 8:00 PM Open Gym (Tue, Wed & Fri) -->
+              <!-- 7:15 - 8:00 PM Open Gym -->
               <div class="schedule-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2" data-category="opengym">
                 <div>
                   <div class="font-extrabold text-ink text-base uppercase flex flex-wrap items-center gap-2">
                     <span>Open Gym</span>
-                    <span class="text-[11px] font-extrabold border border-ink text-ink px-2 py-0.5">Tue, Wed &amp; Fri</span>
                   </div>
                   <div class="text-xs text-ink/75 mt-0.5">Clinch rounds, bag work, conditioning &amp; peer drilling</div>
                 </div>
@@ -365,17 +355,17 @@
                 <div class="schedule-item py-3.5 flex items-center justify-between gap-2" data-category="class">
                   <div>
                     <div class="font-extrabold text-ink text-base uppercase">
-                      Pads
+                      Class
                     </div>
                     <div class="text-xs text-ink/75">Coach &amp; member-taught sessions</div>
                   </div>
                   <div class="text-sm font-extrabold text-accent whitespace-nowrap">11:30 – 12:45 PM</div>
                 </div>
 
-                <div class="schedule-item py-3.5 flex items-center justify-between gap-2" data-category="sparring opengym">
+                <div class="schedule-item py-3.5 flex items-center justify-between gap-2" data-category="opengym">
                   <div>
-                    <div class="font-extrabold text-ink text-base uppercase">Sparring / Open Gym</div>
-                    <div class="text-xs text-ink/75">Weekend rounds &amp; open mat</div>
+                    <div class="font-extrabold text-ink text-base uppercase">Open Gym</div>
+                    <div class="text-xs text-ink/75">Weekend open mat &amp; bag work</div>
                   </div>
                   <div class="text-sm font-extrabold text-ink whitespace-nowrap">12:45 – 1:30 PM</div>
                 </div>
@@ -409,6 +399,42 @@
       </div>
     </section>
 
+    <!-- FIRST SESSION FREE BANNER STRIP -->
+    <section class="bg-paper border-b-2 border-ink py-6 sm:py-8 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="bg-card flyer-frame p-5 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-mono">
+          <div class="space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 bg-accent text-accent-fg text-[11px] font-extrabold uppercase tracking-wider">
+              ★ Newcomers
+            </span>
+            <p class="font-display text-2xl sm:text-4xl text-ink uppercase tracking-wide leading-tight">
+              First Time? Your First Session Is Free.
+            </p>
+            <p class="text-xs sm:text-sm text-ink/80">
+              DM <a href="https://www.instagram.com/the_muaythai_collective/" target="_blank" rel="noopener noreferrer" class="text-accent underline font-extrabold">@the_muaythai_collective</a> on IG &amp; sign the waiver before stepping onto the mats.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+            <a
+              href="https://www.instagram.com/the_muaythai_collective/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="brutal-btn py-3 px-5 bg-accent text-accent-fg border-2 border-ink text-xs font-extrabold uppercase text-center brutal-shadow-sm whitespace-nowrap"
+            >
+              DM on IG &rarr;
+            </a>
+            <button
+              type="button"
+              onclick="openWaiverModal()"
+              class="brutal-btn py-3 px-5 bg-paper text-ink border-2 border-ink text-xs font-extrabold uppercase text-center brutal-shadow-sm whitespace-nowrap"
+            >
+              Sign Waiver
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 02: RATES & SQUARE CHECKOUT PASSES -->
     <section id="pricing" class="py-20 border-b-2 border-ink">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -422,33 +448,36 @@
             Rates &amp; Passes
           </h2>
           <p class="font-mono text-xs sm:text-sm text-ink/80 mt-3 max-w-2xl leading-relaxed">
-            Purchase memberships and passes directly via Square Checkout. First-time visitors: request to follow <a href="https://www.instagram.com/the_muaythai_collective/" target="_blank" rel="noopener noreferrer" class="text-accent underline font-extrabold">@the_muaythai_collective</a> on Instagram to claim your free trial session first.
+            Purchase memberships and passes directly via Square Checkout. First-time visitors: follow <a href="https://www.instagram.com/the_muaythai_collective/" target="_blank" rel="noopener noreferrer" class="text-accent underline font-extrabold">@the_muaythai_collective</a> on Instagram and DM us to claim your free trial session first.
           </p>
         </div>
 
-        <!-- Founding Promo Banner Card -->
-        <div class="bg-card flyer-frame p-7 sm:p-9 mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="space-y-2 max-w-2xl">
-            <span class="inline-block px-2.5 py-0.5 bg-accent text-accent-fg font-mono text-xs font-extrabold uppercase">
-              ★ FOUNDING PROMO &bull; ENDS NOVEMBER 30
+        <!-- Featured 5-Card Pass Promo Card (Auto-shown Jan 1 - Feb 28, 2027) -->
+        <div id="promo-5pass-card" class="hidden bg-card flyer-frame p-7 sm:p-9 mb-10 flex-col md:flex-row items-start md:items-center justify-between gap-6 font-mono">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-block px-2.5 py-0.5 bg-accent text-accent-fg text-[11px] font-extrabold uppercase tracking-wider">
+              ★ Limited Promo &bull; Ends Feb 28, 2027
             </span>
-            <h3 class="font-display text-3xl sm:text-5xl text-ink uppercase tracking-wide">
-              One Year Up Front — $1,500
+            <h3 class="font-display text-4xl sm:text-5xl text-ink uppercase tracking-wide leading-none">
+              5-Card Pass – $100
             </h3>
-            <p class="font-mono text-xs sm:text-sm text-ink/80 leading-relaxed">
-              Get <strong>two months free</strong> (save $300 — works out to $125/month). Unlimited access to all weekday &amp; Saturday Pads, Open Gym, and Sparring sessions.
+            <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">
+              Works out to <strong>$20/session</strong>. Valid for any weekday or Saturday Class and Open Gym sessions. <strong>Limit 1 per student.</strong>
             </p>
           </div>
-
-          <div class="shrink-0 flex flex-col sm:items-end gap-2">
-            <div class="font-display text-4xl sm:text-5xl text-accent">$1,500 <span class="font-mono text-xs text-ink/70 uppercase">CAD / YR</span></div>
-            <a 
-              href="https://square.link/u/N92KvAND" 
-              target="_blank" 
+          <div class="flex flex-col items-start md:items-end gap-3 shrink-0 w-full md:w-auto">
+            <div class="flex items-baseline gap-1.5">
+              <span class="font-display text-5xl text-accent leading-none">$100</span>
+              <span class="text-xs text-ink/75 font-extrabold uppercase">CAD / 5 Visits</span>
+            </div>
+            <!-- Swap href with your Square Payment Link once ready -->
+            <a
+              href="https://www.instagram.com/the_muaythai_collective/"
+              target="_blank"
               rel="noopener noreferrer"
-              class="brutal-btn px-7 py-4 bg-accent text-accent-fg border-2 border-ink font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider brutal-shadow-sm text-center"
+              class="brutal-btn w-full md:w-auto py-3.5 px-7 bg-accent text-accent-fg border-2 border-ink text-xs font-extrabold uppercase text-center brutal-shadow-sm whitespace-nowrap"
             >
-              Buy Annual Promo &rarr;
+              Buy 5-Pass Promo &rarr;
             </a>
           </div>
         </div>
@@ -469,12 +498,12 @@
                 <span class="text-xs text-ink/75 uppercase font-extrabold"> / month</span>
               </div>
               <p class="text-xs text-ink/80 leading-relaxed mb-5">
-                Full access to all weekday and Saturday Pads, Open Gym sessions, and technical sparring rounds.
+                Drop in for a full weekday evening or Saturday training block. First session is free (DM on IG).
               </p>
               <ul class="space-y-2.5 text-xs font-extrabold text-ink border-t-2 border-ink/25 pt-4 mb-7">
-                <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> Unlimited Weekly Pads</li>
+                <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> Unlimited Weekly Classes</li>
                 <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> Daily Open Gym Access</li>
-                <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> Mon, Thu &amp; Sat Sparring</li>
+                <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> Mon–Sat Training Access</li>
               </ul>
             </div>
 
@@ -505,7 +534,7 @@
                 Flexible punch pass for experienced practitioners with rotating schedules. Works out to $21/session.
               </p>
               <ul class="space-y-2.5 text-xs font-extrabold text-ink border-t-2 border-ink/25 pt-4 mb-7">
-                <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> 10 Pads or Open Gym Visits</li>
+                <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> 10 Class or Open Gym Visits</li>
                 <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> Save $40 vs. single drop-ins</li>
                 <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> Valid 60 days from purchase</li>
               </ul>
@@ -540,7 +569,7 @@
               <ul class="space-y-2.5 text-xs font-extrabold text-ink border-t-2 border-ink/25 pt-4 mb-7">
                 <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> First visit free (DM on IG)</li>
                 <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> Full Evening or Saturday Block</li>
-                <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> Includes Open Gym + Pads</li>
+                <li class="flex items-center gap-2"><span class="text-accent">&blacksquare;</span> Includes Open Gym + Class</li>
               </ul>
             </div>
 
@@ -589,14 +618,14 @@
               <div class="p-5 bg-card border-2 border-ink brutal-shadow-sm">
                 <div class="font-extrabold text-ink uppercase text-sm">// Exact Address Private</div>
                 <p class="text-xs sm:text-sm text-ink/80 mt-1.5 leading-relaxed">
-                  Our gym is located in the <strong>Hastings-Sunrise</strong> area in East Van. Request to follow <strong>@the_muaythai_collective</strong> on Instagram and DM us to find out the exact address and arrange a visit.
+                  Our gym is located in the <strong>Hastings-Sunrise</strong> area in East Van. Follow <strong>@the_muaythai_collective</strong> on Instagram and DM us to find out the exact address and arrange a visit.
                 </p>
               </div>
 
               <div class="p-5 bg-card border-2 border-ink brutal-shadow-sm">
                 <div class="font-extrabold text-ink uppercase text-sm">// Gear Check</div>
                 <p class="text-xs sm:text-sm text-ink/80 mt-1.5 leading-relaxed">
-                  Hand wraps, water bottle, 16oz gloves for sparring, shin guards, and mouthguard. Everyone on the floor is expected to know how to hold Thai pads.
+                  Hand wraps, water bottle, gloves, and shin guards. Everyone on the floor is expected to know how to hold Thai pads.
                 </p>
               </div>
             </div>
@@ -608,7 +637,7 @@
                 rel="noopener noreferrer"
                 class="brutal-btn px-6 py-3.5 bg-accent text-accent-fg border-2 border-ink font-mono text-xs sm:text-sm font-extrabold uppercase inline-flex items-center gap-2 brutal-shadow-sm"
               >
-                <span>Request to Follow for Address</span>
+                <span>Follow on Instagram for Address</span>
                 <span>&rarr;</span>
               </a>
             </div>
@@ -633,7 +662,7 @@
               <ul class="space-y-3 text-xs sm:text-sm font-extrabold text-ink border-t-2 border-ink pt-4">
                 <li class="flex items-start gap-2.5">
                   <span class="text-accent">01.</span>
-                  <span>Request to follow <span class="underline">@the_muaythai_collective</span> on Instagram</span>
+                  <span>Follow <span class="underline">@the_muaythai_collective</span> on Instagram</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-accent">02.</span>
@@ -667,13 +696,13 @@
       <div class="max-w-4xl mx-auto px-4 sm:px-6">
         <div class="bg-card text-ink border-2 border-ink p-8 sm:p-12 text-center brutal-shadow-accent">
           <span class="inline-block px-3.5 py-1 bg-accent text-accent-fg font-mono text-xs font-extrabold tracking-wider uppercase mb-4">
-            // INVITE-ONLY &bull; @the_muaythai_collective
+            // @the_muaythai_collective
           </span>
           <h2 class="font-display text-4xl sm:text-6xl uppercase tracking-wide punk-masthead-sm">
-            Request to Follow for Access.
+            Follow Us on Instagram.
           </h2>
           <p class="text-ink/80 font-mono text-xs sm:text-sm max-w-xl mx-auto mt-4 leading-relaxed">
-            Our Instagram is private. Request to follow us and send a DM to claim your <strong>free first trial session</strong>, inquire about membership, or lock in the $1,500 Annual Promo (ends Nov 30).
+            Send us a DM on Instagram to claim your <strong>free first trial session</strong>, get the address, or inquire about membership.
           </p>
           <div class="mt-8">
             <a 
@@ -682,7 +711,7 @@
               rel="noopener noreferrer"
               class="brutal-btn inline-flex items-center justify-center gap-3 px-8 py-4 bg-accent text-accent-fg border-2 border-ink font-mono font-extrabold uppercase text-xs sm:text-sm brutal-shadow-sm"
             >
-              <span>Request to Follow @the_muaythai_collective</span>
+              <span>Follow @the_muaythai_collective</span>
             </a>
           </div>
         </div>
@@ -925,6 +954,27 @@
 
   <!-- Minimal Vanilla JS for Modals & Waiver Email Relay -->
   <script>
+    // Auto-switch top banner between First Session Free and 5-Card Pass Promo (Jan 1 - Feb 28, 2027, America/Vancouver)
+    (function toggle5PassPromo() {
+      const now = new Date();
+      const promoStart = new Date('2027-01-01T00:00:00-08:00');
+      const promoEnd = new Date('2027-02-28T23:59:59-08:00');
+      const isActive = now >= promoStart && now <= promoEnd;
+
+      const freeBanner = document.getElementById('banner-first-free');
+      const promoBanner = document.getElementById('promo-5pass-banner');
+      const card = document.getElementById('promo-5pass-card');
+
+      if (isActive) {
+        if (freeBanner) freeBanner.classList.add('hidden');
+        if (promoBanner) promoBanner.classList.remove('hidden');
+        if (card) {
+          card.classList.remove('hidden');
+          card.classList.add('flex');
+        }
+      }
+    })();
+
     function openTermsModal() {
       const modal = document.getElementById('terms-modal');
       modal.classList.remove('hidden');
